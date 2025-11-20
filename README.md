@@ -1,4 +1,16 @@
 # To understand the container network use this app with mysql containers and create a network 
+
+docker build -t two-tier-backend:latest
+
+docker network create two-tier -d bridge
+
+docker run -d --name mysql --network two-tier -e MYSQL_ROOT_PASSWORD=root
+-e MYSQL_DATABASE=testdb mysql
+
+docker run -d -p 3000:5000 --network two-tier -e MYSQL_HOST=mysql -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_DB=testdb two-tier-backend:latest
+
+docker exec container_id_or_name bash
+
 # Flask App with MySQL Docker Setup
 
 This is a simple Flask app that interacts with a MySQL database. The app allows users to submit messages, which are then stored in the database and displayed on the frontend.
